@@ -1,7 +1,18 @@
 pipeline {
     agent any
 
+    tools {
+        jdk 'Temurin-21'
+    }
+
     stages {
+        stage('Verify Java') {
+            steps {
+                bat 'java -version'
+                bat 'echo %JAVA_HOME%'
+            }
+        }
+
         stage('Build') {
             steps {
                 dir('demo1') {
