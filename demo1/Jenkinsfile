@@ -1,0 +1,22 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Build') {
+            steps {
+                dir('demo1') {
+                    bat 'mvnw.cmd clean package'
+                }
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'Demo project build successful!'
+        }
+        failure {
+            echo 'Demo project build failed!'
+        }
+    }
+}
