@@ -1,5 +1,4 @@
-
-package com.example.demo1.service;
+ package com.example.demo1.service;
 
 import com.example.demo1.model.Employee;
 import com.example.demo1.repository.AppRepo;
@@ -42,6 +41,7 @@ public class AppService {
         existingEmployee.setName(employee.getName());
         existingEmployee.setEmail(employee.getEmail());
         existingEmployee.setDepartment(employee.getDepartment());
+        existingEmployee.setRole(employee.getRole());
         existingEmployee.setSalary(employee.getSalary());
 
         return appRepo.save(existingEmployee);
