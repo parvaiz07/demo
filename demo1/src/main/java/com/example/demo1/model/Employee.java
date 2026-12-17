@@ -6,19 +6,17 @@ public class Employee {
     private String name;
     private String email;
     private String department;
-    private String role;
     private double salary;
 
     public Employee() {
     }
 
     public Employee(Long id, String name, String email,
-                    String department, String role, double salary) {
+                    String department, double salary) {
         this.id = id;
         this.name = name;
         this.email = email;
         this.department = department;
-        this.role = role;
         this.salary = salary;
     }
 
@@ -52,14 +50,6 @@ public class Employee {
 
     public void setDepartment(String department) {
         this.department = department;
-    }
-
-    public String getRole() {
-        return role;
-    }
-
-    public void setRole(String role) {
-        this.role = role;
     }
 
     public double getSalary() {

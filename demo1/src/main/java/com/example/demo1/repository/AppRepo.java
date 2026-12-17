@@ -6,6 +6,7 @@ import org.springframework.stereotype.Repository;
 
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.AtomicLong;
 
 @Repository
 public class AppRepo {
@@ -13,18 +14,13 @@ public class AppRepo {
     private final Map<Long, Employee> employees =
             new ConcurrentHashMap<>();
 
+    private final AtomicLong idGenerator = new AtomicLong(1);
+
     // CREATE
-    public synchronized Employee save(Employee employee) {
+    public Employee save(Employee employee) {
 
         if (employee.getId() == null) {
-
-            long newId = 1;
-
-            while (employees.containsKey(newId)) {
-                newId++;
-            }
-
-            employee.setId(newId);
+            employee.setId(idGenerator.getAndIncrement());
         }
 
         employees.put(employee.getId(), employee);
@@ -32,20 +28,9 @@ public class AppRepo {
         return employee;
     }
 
-    // READ ALL - SORT BY ROLE AND ID
+    // READ ALL
     public List<Employee> findAll() {
-
-        List<Employee> employeeList =
-                new ArrayList<>(employees.values());
-
-        employeeList.sort(
-                Comparator.comparing(
-                        Employee::getRole,
-                        Comparator.nullsLast(String.CASE_INSENSITIVE_ORDER)
-                ).thenComparing(Employee::getId)
-        );
-
-        return employeeList;
+        return new ArrayList<>(employees.values());
     }
 
     // READ BY ID
@@ -54,7 +39,7 @@ public class AppRepo {
     }
 
     // DELETE
-    public synchronized void deleteById(Long id) {
+    public void deleteById(Long id) {
         employees.remove(id);
     }
 }
